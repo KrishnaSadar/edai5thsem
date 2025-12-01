@@ -31,7 +31,7 @@ logger = logging.getLogger(__name__)
 
 # Load environment and set API key FIRST (before importing agents)
 dotenv.load_dotenv()
-GEMINI_API_KEY = "AIzaSyDz-dLuSyNM6FTPBniHARwyszKqr9YdPTk"
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 os.environ["GEMINI_API_KEY"] = GEMINI_API_KEY  # Set in environment for agents.py
 if not GEMINI_API_KEY:
     logger.warning("WARNING: GEMINI_API_KEY not set. LLM calls will fail.")
