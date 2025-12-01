@@ -1,0 +1,12 @@
+[
+  {
+    "id": "0ee0f31a-7499-4a0c-8cc0-4aba7391b160",
+    "name": "admin",
+    "file_location": ".\\files\\1756060369606-demo.csv"
+  },
+  {
+    "id": "23e97e42-5e40-4eca-a327-32ed0a0c3125",
+    "name": "Indian National Election Dataset",
+    "file_location": ".\\files\\1764395069111-indian-national-level-election.csv"
+  }
+]

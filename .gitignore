@@ -1,0 +1,20 @@
+# Python cache & environments
+__pycache__/
+*/__pycache__/
+venv/
+.env
+
+# Chroma DB / Vector Stores
+chroma_db/
+chroma_db_test/
+
+# Node.js dependencies
+node_modules/
+*/node_modules/
+
+# Data files (if you don't want them in git)
+indian-national-level-election.csv
+
+# OS junk
+.DS_Store
+Thumbs.db
