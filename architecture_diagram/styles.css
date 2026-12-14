@@ -1,0 +1,617 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    border-radius: 20px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 40px rgba(59, 130, 246, 0.3);
+}
+
+.header h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    background: linear-gradient(to right, #fff, #93c5fd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Layer Cards */
+.architecture-overview {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.layer-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 24px;
+    backdrop-filter: blur(10px);
+    border: 2px solid;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.layer-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.frontend-layer {
+    border-color: #3b82f6;
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.3) 0%, rgba(59, 130, 246, 0.1) 100%);
+}
+
+.backend-layer {
+    border-color: #10b981;
+    background: linear-gradient(135deg, rgba(6, 95, 70, 0.3) 0%, rgba(16, 185, 129, 0.1) 100%);
+}
+
+.llm-layer {
+    border-color: #f97316;
+    background: linear-gradient(135deg, rgba(124, 45, 18, 0.3) 0%, rgba(249, 115, 22, 0.1) 100%);
+}
+
+.layer-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.layer-icon {
+    font-size: 2rem;
+}
+
+.layer-header h2 {
+    flex: 1;
+    font-size: 1.8rem;
+}
+
+.expand-icon {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+.layer-card.expanded .expand-icon,
+.workflow-card.expanded .expand-icon {
+    transform: rotate(180deg);
+}
+
+.layer-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+}
+
+.layer-card.expanded .layer-content {
+    max-height: 3000px;
+}
+
+.layer-tech {
+    font-size: 1.1rem;
+    color: #94a3b8;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* Components Grid */
+.components-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.component-card {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.component-card:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateX(5px);
+}
+
+.component-card h4 {
+    color: #60a5fa;
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.component-card p {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+}
+
+/* API Endpoints */
+.api-endpoints {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.endpoint-card {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 14px;
+    border-radius: 10px;
+    border-left: 4px solid;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.endpoint-card:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateX(5px);
+}
+
+.endpoint-card .method {
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    width: fit-content;
+}
+
+.endpoint-card.get {
+    border-left-color: #22c55e;
+}
+
+.endpoint-card.get .method {
+    background: rgba(34, 197, 94, 0.2);
+    color: #22c55e;
+}
+
+.endpoint-card.post {
+    border-left-color: #3b82f6;
+}
+
+.endpoint-card.post .method {
+    background: rgba(59, 130, 246, 0.2);
+    color: #3b82f6;
+}
+
+.endpoint-card.put {
+    border-left-color: #f59e0b;
+}
+
+.endpoint-card.put .method {
+    background: rgba(245, 158, 11, 0.2);
+    color: #f59e0b;
+}
+
+.endpoint-card.delete {
+    border-left-color: #ef4444;
+}
+
+.endpoint-card.delete .method {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+
+.endpoint-card.llm-endpoint {
+    border-left-color: #a855f7;
+}
+
+.endpoint-card.llm-endpoint .method {
+    background: rgba(168, 85, 247, 0.2);
+    color: #a855f7;
+}
+
+.endpoint-card .path {
+    font-family: 'Courier New', monospace;
+    color: #93c5fd;
+    font-size: 0.95rem;
+}
+
+.endpoint-card p {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+}
+
+/* Backend Storage */
+.backend-storage {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.storage-item {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 16px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.storage-item span {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.storage-item strong {
+    color: #10b981;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.storage-item p {
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+/* LLM Sections */
+.llm-section {
+    margin-top: 30px;
+}
+
+.llm-section h3 {
+    color: #fb923c;
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+.rag-flow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.rag-step {
+    background: rgba(249, 115, 22, 0.1);
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(249, 115, 22, 0.3);
+    text-align: center;
+}
+
+.rag-step strong {
+    color: #fb923c;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.rag-step p {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+}
+
+/* Agent Architecture */
+.agent-architecture {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.agent-box {
+    background: rgba(168, 85, 247, 0.1);
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid rgba(168, 85, 247, 0.3);
+}
+
+.agent-box h4 {
+    color: #a855f7;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.agent-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tool-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 3px solid #a855f7;
+}
+
+.tool-card strong {
+    color: #c084fc;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.tool-card p {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+}
+
+/* AI Services */
+.ai-services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.service-card {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.service-card:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: scale(1.05);
+}
+
+.service-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.service-card strong {
+    color: #fb923c;
+    display: block;
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+}
+
+.service-card p {
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+/* Flow Arrow */
+.flow-arrow {
+    text-align: center;
+    font-size: 2rem;
+    padding: 10px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Workflows Section */
+.workflows-section {
+    margin-top: 40px;
+}
+
+.workflows-section h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-align: center;
+    background: linear-gradient(to right, #3b82f6, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.workflow-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 2px solid rgba(139, 92, 246, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.workflow-card:hover {
+    border-color: rgba(139, 92, 246, 0.6);
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.2);
+}
+
+.workflow-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.workflow-header h3 {
+    color: #a855f7;
+    font-size: 1.4rem;
+}
+
+.workflow-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+}
+
+.workflow-card.expanded .workflow-content {
+    max-height: 1000px;
+    margin-top: 20px;
+}
+
+.workflow-steps {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 20px 0;
+}
+
+.step {
+    min-width: 180px;
+    background: rgba(139, 92, 246, 0.1);
+    padding: 16px;
+    border-radius: 12px;
+    border: 2px solid rgba(139, 92, 246, 0.3);
+    position: relative;
+}
+
+.step-number {
+    position: absolute;
+    top: -12px;
+    left: 10px;
+    background: #8b5cf6;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.step-content strong {
+    color: #c084fc;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.step-content p {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+}
+
+.step-arrow {
+    font-size: 1.5rem;
+    color: #8b5cf6;
+    flex-shrink: 0;
+}
+
+/* Technology Stack */
+.tech-stack-section {
+    margin-top: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 16px;
+    border: 2px solid rgba(59, 130, 246, 0.3);
+}
+
+.tech-stack-section h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    text-align: center;
+    color: #60a5fa;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.tech-category h3 {
+    color: #3b82f6;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tech-tag {
+    background: rgba(59, 130, 246, 0.2);
+    color: #93c5fd;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    transition: all 0.3s ease;
+}
+
+.tech-tag:hover {
+    background: rgba(59, 130, 246, 0.3);
+    transform: scale(1.05);
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 40px;
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
+    color: #94a3b8;
+}
+
+.footer p {
+    margin-bottom: 5px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .workflow-steps {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .step-arrow {
+        transform: rotate(90deg);
+        align-self: center;
+    }
+    
+    .components-grid,
+    .api-endpoints {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(59, 130, 246, 0.5);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(59, 130, 246, 0.7);
+}

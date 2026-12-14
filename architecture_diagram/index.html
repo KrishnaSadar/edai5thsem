@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDAI Project - Interactive Architecture Diagram</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🏗️ EDAI Project Architecture</h1>
+            <p class="subtitle">Interactive System Diagram - Click to Expand Sections</p>
+        </header>
+
+        <!-- Main Architecture Overview -->
+        <div class="architecture-overview">
+            <div class="layer-card frontend-layer" data-layer="frontend">
+                <div class="layer-header">
+                    <span class="layer-icon">🎨</span>
+                    <h2>Frontend Layer</h2>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="layer-content">
+                    <p class="layer-tech">React 18 + Vite + Tailwind CSS</p>
+                    <div class="components-grid">
+                        <div class="component-card">
+                            <h4>📊 Dashboard.jsx</h4>
+                            <p>Main application container</p>
+                        </div>
+                        <div class="component-card">
+                            <h4>💬 Chat.jsx</h4>
+                            <p>AI chat interface</p>
+                        </div>
+                        <div class="component-card">
+                            <h4>📁 ProjectSelection.jsx</h4>
+                            <p>Project management</p>
+                        </div>
+                        <div class="component-card">
+                            <h4>📈 DataVisualization.jsx</h4>
+                            <p>Chart rendering</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">⬇️</div>
+
+            <div class="layer-card backend-layer" data-layer="backend">
+                <div class="layer-header">
+                    <span class="layer-icon">⚙️</span>
+                    <h2>Backend Layer</h2>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="layer-content">
+                    <p class="layer-tech">Express.js (Node) - Port 5000</p>
+                    <div class="api-endpoints">
+                        <div class="endpoint-card get">
+                            <span class="method">GET</span>
+                            <span class="path">/api/projects</span>
+                            <p>Get all projects</p>
+                        </div>
+                        <div class="endpoint-card post">
+                            <span class="method">POST</span>
+                            <span class="path">/api/projects</span>
+                            <p>Create new project + file upload</p>
+                        </div>
+                        <div class="endpoint-card put">
+                            <span class="method">PUT</span>
+                            <span class="path">/api/projects/:id</span>
+                            <p>Update project name</p>
+                        </div>
+                        <div class="endpoint-card delete">
+                            <span class="method">DELETE</span>
+                            <span class="path">/api/projects/:id</span>
+                            <p>Delete project</p>
+                        </div>
+                        <div class="endpoint-card post">
+                            <span class="method">POST</span>
+                            <span class="path">/api/projects/insight/:id</span>
+                            <p>Get AI insights</p>
+                        </div>
+                        <div class="endpoint-card get">
+                            <span class="method">GET</span>
+                            <span class="path">/api/projects/get_suggestion/:id</span>
+                            <p>Get smart suggestions</p>
+                        </div>
+                        <div class="endpoint-card put">
+                            <span class="method">PUT</span>
+                            <span class="path">/api/projects/:id/file</span>
+                            <p>Update project file</p>
+                        </div>
+                    </div>
+                    <div class="backend-storage">
+                        <div class="storage-item">
+                            <span>💾</span>
+                            <strong>File Storage</strong>
+                            <p>./files/ directory</p>
+                        </div>
+                        <div class="storage-item">
+                            <span>📋</span>
+                            <strong>Database</strong>
+                            <p>database.json</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">⬇️</div>
+
+            <div class="layer-card llm-layer" data-layer="llm">
+                <div class="layer-header">
+                    <span class="layer-icon">🤖</span>
+                    <h2>LLM Layer</h2>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="layer-content">
+                    <p class="layer-tech">FastAPI (Python) - Port 8000</p>
+                    
+                    <div class="llm-section">
+                        <h3>🔍 RAG Pipeline</h3>
+                        <div class="rag-flow">
+                            <div class="rag-step">
+                                <strong>1. File Ingestion</strong>
+                                <p>Load CSV/JSON/TXT files</p>
+                            </div>
+                            <div class="rag-step">
+                                <strong>2. Chunking</strong>
+                                <p>RecursiveCharacterTextSplitter<br/>(1000 chars, 100 overlap)</p>
+                            </div>
+                            <div class="rag-step">
+                                <strong>3. Embedding</strong>
+                                <p>HuggingFace all-MiniLM-L6-v2<br/>(Local, no API)</p>
+                            </div>
+                            <div class="rag-step">
+                                <strong>4. Vector Storage</strong>
+                                <p>ChromaDB<br/>(Persistent)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="llm-section">
+                        <h3>🎯 Agentic Workflow</h3>
+                        <div class="agent-architecture">
+                            <div class="agent-box">
+                                <h4>Solver Agent (ReAct)</h4>
+                                <div class="agent-tools">
+                                    <div class="tool-card">
+                                        <strong>📚 KnowledgeBase Tool</strong>
+                                        <p>RAG retriever for document search</p>
+                                    </div>
+                                    <div class="tool-card">
+                                        <strong>📊 DataAnalysis Tool</strong>
+                                        <p>SQL generation + DuckDB execution</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="agent-box">
+                                <h4>Formatter Agent</h4>
+                                <p>Structures output into JSON format</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="llm-section">
+                        <h3>✨ AI Services</h3>
+                        <div class="ai-services">
+                            <div class="service-card">
+                                <span class="service-icon">🧠</span>
+                                <strong>Google Gemini</strong>
+                                <p>gemini-2.5-flash</p>
+                            </div>
+                            <div class="service-card">
+                                <span class="service-icon">🦆</span>
+                                <strong>DuckDB</strong>
+                                <p>In-memory SQL engine</p>
+                            </div>
+                            <div class="service-card">
+                                <span class="service-icon">🗄️</span>
+                                <strong>ChromaDB</strong>
+                                <p>Vector database</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="api-endpoints">
+                        <div class="endpoint-card post llm-endpoint">
+                            <span class="method">POST</span>
+                            <span class="path">/analyze-file-with-prompt/</span>
+                            <p>Main analysis endpoint (RAG + Agents)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Workflow Section -->
+        <div class="workflows-section">
+            <h2>🔄 Key Workflows</h2>
+            
+            <div class="workflow-card" data-workflow="upload">
+                <div class="workflow-header">
+                    <h3>1️⃣ File Upload & Project Creation</h3>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="workflow-content">
+                    <div class="workflow-steps">
+                        <div class="step">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <strong>User uploads file</strong>
+                                <p>Frontend: File selection</p>
+                            </div>
+                        </div>
+                        <div class="step-arrow">→</div>
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <strong>POST /api/projects</strong>
+                                <p>Backend: Multer middleware</p>
+                            </div>
+                        </div>
+                        <div class="step-arrow">→</div>
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <strong>Save to ./files/</strong>
+                                <p>Backend: File storage</p>
+                            </div>
+                        </div>
+                        <div class="step-arrow">→</div>
+                        <div class="step">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <strong>Store metadata</strong>
+                                <p>Backend: database.json</p>
+                            </div>
+                        </div>
+                        <div class="step-arrow">→</div>
+                        <div class="step">
+                            <span class="step-number">5</span>
+                            <div class="step-content">
+                                <strong>Return project</strong>
+                                <p>Frontend: Display success</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="workflow-card" data-workflow="suggestions">
+                <div class="workflow-header">
+                    <h3>2️⃣ Smart Suggestions Generation</h3>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="workflow-content">
+                    <div class="workflow-steps">
+                        <div class="step">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <strong>Click "Smart Suggestions"</strong>
+                                <p>Frontend: User action</p>
+                            </div>
+                        </div>
+                        <div class="step-arrow">→</div>
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <strong>GET /get_suggestion/:id</strong>
+                                <p>Backend: Route to LLM</p>
+                            </div>
+                        </div>
+                        <div class="step-arrow">→</div>
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <strong>Check ChromaDB</strong>
+                                <p>LLM: File ingested?</p>
+                            </div>
+                        </div>
+                        <div class="step-arrow">→</div>
+                        <div class="step">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <strong>Ingest if new</strong>
+                                <p>LLM: RAG pipeline</p>
+                            </div>
+                        </div>
+                        <div class="step-arrow">→</div>
+                        <div class="step">
+                            <span class="step-number">5</span>
+                            <div class="step-content">
+                                <strong>Generate questions</strong>
+                                <p>LLM: Gemini AI</p>
+                            </div>
+                        </div>
+                        <div class="step-arrow">→</div>
+                        <div class="step">
+                            <span class="step-number">6</span>
+                            <div class="step-content">
+                                <strong>Display suggestions</strong>
+                                <p>Frontend: Clickable buttons</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="workflow-card" data-workflow="analysis">
+                <div class="workflow-header">
+                    <h3>3️⃣ AI-Powered Data Analysis</h3>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="workflow-content">
+                    <div class="workflow-steps">
+                        <div class="step">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <strong>User asks question</strong>
+                                <p>Frontend: Chat input</p>
+                            </div>
+                        </div>
+                        <div class="step-arrow">→</div>
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <strong>POST /insight/:id</strong>
+                                <p>Backend: Forward to LLM</p>
+                            </div>
+                        </div>
+                        <div class="step-arrow">→</div>
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <strong>Check & Ingest</strong>
+                                <p>LLM: RAG pipeline</p>
+                            </div>
+                        </div>
+                        <div class="step-arrow">→</div>
+                        <div class="step">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <strong>Initialize Agent</strong>
+                                <p>LLM: ReAct Solver</p>
+                            </div>
+                        </div>
+                        <div class="step-arrow">→</div>
+                        <div class="step">
+                            <span class="step-number">5</span>
+                            <div class="step-content">
+                                <strong>Use Tools</strong>
+                                <p>LLM: RAG + SQL</p>
+                            </div>
+                        </div>
+                        <div class="step-arrow">→</div>
+                        <div class="step">
+                            <span class="step-number">6</span>
+                            <div class="step-content">
+                                <strong>Format Response</strong>
+                                <p>LLM: JSON structure</p>
+                            </div>
+                        </div>
+                        <div class="step-arrow">→</div>
+                        <div class="step">
+                            <span class="step-number">7</span>
+                            <div class="step-content">
+                                <strong>Display Results</strong>
+                                <p>Frontend: Charts + insights</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technology Stack -->
+        <div class="tech-stack-section">
+            <h2>🛠️ Technology Stack</h2>
+            <div class="tech-grid">
+                <div class="tech-category">
+                    <h3>Frontend</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">React 18</span>
+                        <span class="tech-tag">Vite</span>
+                        <span class="tech-tag">Tailwind CSS</span>
+                        <span class="tech-tag">Chart.js</span>
+                        <span class="tech-tag">Fetch API</span>
+                    </div>
+                </div>
+                <div class="tech-category">
+                    <h3>Backend</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">Express.js</span>
+                        <span class="tech-tag">Multer</span>
+                        <span class="tech-tag">Axios</span>
+                        <span class="tech-tag">JSON DB</span>
+                    </div>
+                </div>
+                <div class="tech-category">
+                    <h3>LLM Layer</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">FastAPI</span>
+                        <span class="tech-tag">LangChain</span>
+                        <span class="tech-tag">ChromaDB</span>
+                        <span class="tech-tag">DuckDB</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">HuggingFace</span>
+                        <span class="tech-tag">Google Gemini</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>EDAI Project - Enterprise Data AI Architecture</p>
+            <p>Interactive diagram showing complete system flow from Frontend → Backend → LLM</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

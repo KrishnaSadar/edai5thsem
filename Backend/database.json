@@ -8,5 +8,15 @@
     "id": "23e97e42-5e40-4eca-a327-32ed0a0c3125",
     "name": "Indian National Election Dataset",
     "file_location": ".\\files\\1764395069111-indian-national-level-election.csv"
+  },
+  {
+    "id": "48d74f76-e337-4e0d-8d81-907b159846e4",
+    "name": "Amazon-Customer-BhaviourAnlysis",
+    "file_location": ".\\files\\1764830783926-hhhhhh.csv"
+  },
+  {
+    "id": "29533eda-7504-4901-b4eb-6397685c91c0",
+    "name": "JsonDatabaseTest",
+    "file_location": ".\\files\\1764831479656-sample_dataset.json"
   }
 ]

@@ -57,11 +57,14 @@ class RAGPipeline:
         else:
             logger.warning(f"⚠️ No content found in {file_path} or unsupported format.")
 
-    def get_retriever(self, k=5):
+    def get_retriever(self, k=5, filter=None):
         """
         Returns a retriever object.
         """
-        return self.vector_store.as_retriever(search_kwargs={"k": k})
+        search_kwargs = {"k": k}
+        if filter is not None:
+            search_kwargs["filter"] = filter
+        return self.vector_store.as_retriever(search_kwargs=search_kwargs)
 
     def _load_and_chunk(self, file_path: str):
         """

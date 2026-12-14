@@ -1,0 +1,702 @@
+[
+    {
+        "id": 1,
+        "date": "2024-01-01",
+        "category": "Sales",
+        "value": 8587.93,
+        "count": 10
+    },
+    {
+        "id": 2,
+        "date": "2024-01-02",
+        "category": "Finance",
+        "value": 2839.62,
+        "count": 126
+    },
+    {
+        "id": 3,
+        "date": "2024-01-03",
+        "category": "Marketing",
+        "value": 5846.17,
+        "count": 168
+    },
+    {
+        "id": 4,
+        "date": "2024-01-04",
+        "category": "Finance",
+        "value": 9593.98,
+        "count": 191
+    },
+    {
+        "id": 5,
+        "date": "2024-01-05",
+        "category": "Finance",
+        "value": 8442.03,
+        "count": 144
+    },
+    {
+        "id": 6,
+        "date": "2024-01-06",
+        "category": "Marketing",
+        "value": 3795.68,
+        "count": 72
+    },
+    {
+        "id": 7,
+        "date": "2024-01-07",
+        "category": "HR",
+        "value": 4481.04,
+        "count": 89
+    },
+    {
+        "id": 8,
+        "date": "2024-01-08",
+        "category": "Sales",
+        "value": 7408.92,
+        "count": 163
+    },
+    {
+        "id": 9,
+        "date": "2024-01-09",
+        "category": "Development",
+        "value": 7531.96,
+        "count": 83
+    },
+    {
+        "id": 10,
+        "date": "2024-01-10",
+        "category": "Marketing",
+        "value": 7308.73,
+        "count": 30
+    },
+    {
+        "id": 11,
+        "date": "2024-01-11",
+        "category": "HR",
+        "value": 2366.99,
+        "count": 40
+    },
+    {
+        "id": 12,
+        "date": "2024-01-12",
+        "category": "Marketing",
+        "value": 7368.15,
+        "count": 19
+    },
+    {
+        "id": 13,
+        "date": "2024-01-13",
+        "category": "Development",
+        "value": 2233.97,
+        "count": 29
+    },
+    {
+        "id": 14,
+        "date": "2024-01-14",
+        "category": "Sales",
+        "value": 3342.58,
+        "count": 97
+    },
+    {
+        "id": 15,
+        "date": "2024-01-15",
+        "category": "Marketing",
+        "value": 4457.36,
+        "count": 127
+    },
+    {
+        "id": 16,
+        "date": "2024-01-16",
+        "category": "HR",
+        "value": 4849.89,
+        "count": 31
+    },
+    {
+        "id": 17,
+        "date": "2024-01-17",
+        "category": "Finance",
+        "value": 6248.79,
+        "count": 49
+    },
+    {
+        "id": 18,
+        "date": "2024-01-18",
+        "category": "Finance",
+        "value": 1842.03,
+        "count": 89
+    },
+    {
+        "id": 19,
+        "date": "2024-01-19",
+        "category": "Finance",
+        "value": 3199.78,
+        "count": 28
+    },
+    {
+        "id": 20,
+        "date": "2024-01-20",
+        "category": "Finance",
+        "value": 1586.57,
+        "count": 90
+    },
+    {
+        "id": 21,
+        "date": "2024-01-21",
+        "category": "Sales",
+        "value": 3119.02,
+        "count": 184
+    },
+    {
+        "id": 22,
+        "date": "2024-01-22",
+        "category": "Development",
+        "value": 3843.91,
+        "count": 155
+    },
+    {
+        "id": 23,
+        "date": "2024-01-23",
+        "category": "Finance",
+        "value": 7753.69,
+        "count": 88
+    },
+    {
+        "id": 24,
+        "date": "2024-01-24",
+        "category": "Sales",
+        "value": 3836.02,
+        "count": 180
+    },
+    {
+        "id": 25,
+        "date": "2024-01-25",
+        "category": "Sales",
+        "value": 2990.19,
+        "count": 90
+    },
+    {
+        "id": 26,
+        "date": "2024-01-26",
+        "category": "Finance",
+        "value": 1010.48,
+        "count": 29
+    },
+    {
+        "id": 27,
+        "date": "2024-01-27",
+        "category": "Finance",
+        "value": 4477.63,
+        "count": 195
+    },
+    {
+        "id": 28,
+        "date": "2024-01-28",
+        "category": "HR",
+        "value": 3604.92,
+        "count": 35
+    },
+    {
+        "id": 29,
+        "date": "2024-01-29",
+        "category": "Marketing",
+        "value": 8880.51,
+        "count": 60
+    },
+    {
+        "id": 30,
+        "date": "2024-01-30",
+        "category": "Finance",
+        "value": 3246.02,
+        "count": 11
+    },
+    {
+        "id": 31,
+        "date": "2024-01-31",
+        "category": "Finance",
+        "value": 3297.64,
+        "count": 43
+    },
+    {
+        "id": 32,
+        "date": "2024-02-01",
+        "category": "Sales",
+        "value": 8438.29,
+        "count": 97
+    },
+    {
+        "id": 33,
+        "date": "2024-02-02",
+        "category": "Finance",
+        "value": 1447.25,
+        "count": 66
+    },
+    {
+        "id": 34,
+        "date": "2024-02-03",
+        "category": "Marketing",
+        "value": 8842.23,
+        "count": 49
+    },
+    {
+        "id": 35,
+        "date": "2024-02-04",
+        "category": "Finance",
+        "value": 9046.98,
+        "count": 74
+    },
+    {
+        "id": 36,
+        "date": "2024-02-05",
+        "category": "Finance",
+        "value": 4213.01,
+        "count": 43
+    },
+    {
+        "id": 37,
+        "date": "2024-02-06",
+        "category": "Finance",
+        "value": 8389.08,
+        "count": 53
+    },
+    {
+        "id": 38,
+        "date": "2024-02-07",
+        "category": "Marketing",
+        "value": 5573.77,
+        "count": 14
+    },
+    {
+        "id": 39,
+        "date": "2024-02-08",
+        "category": "HR",
+        "value": 6824.61,
+        "count": 128
+    },
+    {
+        "id": 40,
+        "date": "2024-02-09",
+        "category": "Sales",
+        "value": 2311.31,
+        "count": 91
+    },
+    {
+        "id": 41,
+        "date": "2024-02-10",
+        "category": "Marketing",
+        "value": 6042.49,
+        "count": 164
+    },
+    {
+        "id": 42,
+        "date": "2024-02-11",
+        "category": "Development",
+        "value": 8568.19,
+        "count": 49
+    },
+    {
+        "id": 43,
+        "date": "2024-02-12",
+        "category": "HR",
+        "value": 3707.83,
+        "count": 98
+    },
+    {
+        "id": 44,
+        "date": "2024-02-13",
+        "category": "Development",
+        "value": 9934.89,
+        "count": 10
+    },
+    {
+        "id": 45,
+        "date": "2024-02-14",
+        "category": "Marketing",
+        "value": 7508.88,
+        "count": 15
+    },
+    {
+        "id": 46,
+        "date": "2024-02-15",
+        "category": "Marketing",
+        "value": 3101.72,
+        "count": 50
+    },
+    {
+        "id": 47,
+        "date": "2024-02-16",
+        "category": "Development",
+        "value": 7223.42,
+        "count": 62
+    },
+    {
+        "id": 48,
+        "date": "2024-02-17",
+        "category": "HR",
+        "value": 1786.9,
+        "count": 101
+    },
+    {
+        "id": 49,
+        "date": "2024-02-18",
+        "category": "Development",
+        "value": 4836.87,
+        "count": 193
+    },
+    {
+        "id": 50,
+        "date": "2024-02-19",
+        "category": "Marketing",
+        "value": 4640.62,
+        "count": 199
+    },
+    {
+        "id": 51,
+        "date": "2024-02-20",
+        "category": "Finance",
+        "value": 1106.55,
+        "count": 164
+    },
+    {
+        "id": 52,
+        "date": "2024-02-21",
+        "category": "Development",
+        "value": 4106.11,
+        "count": 163
+    },
+    {
+        "id": 53,
+        "date": "2024-02-22",
+        "category": "Finance",
+        "value": 5510.33,
+        "count": 37
+    },
+    {
+        "id": 54,
+        "date": "2024-02-23",
+        "category": "Sales",
+        "value": 7519.85,
+        "count": 17
+    },
+    {
+        "id": 55,
+        "date": "2024-02-24",
+        "category": "Marketing",
+        "value": 1948.95,
+        "count": 116
+    },
+    {
+        "id": 56,
+        "date": "2024-02-25",
+        "category": "Finance",
+        "value": 5403.32,
+        "count": 22
+    },
+    {
+        "id": 57,
+        "date": "2024-02-26",
+        "category": "Finance",
+        "value": 8578.9,
+        "count": 128
+    },
+    {
+        "id": 58,
+        "date": "2024-02-27",
+        "category": "Sales",
+        "value": 1966.75,
+        "count": 117
+    },
+    {
+        "id": 59,
+        "date": "2024-02-28",
+        "category": "Marketing",
+        "value": 7050.87,
+        "count": 91
+    },
+    {
+        "id": 60,
+        "date": "2024-02-29",
+        "category": "HR",
+        "value": 5325.05,
+        "count": 167
+    },
+    {
+        "id": 61,
+        "date": "2024-03-01",
+        "category": "HR",
+        "value": 1773.02,
+        "count": 40
+    },
+    {
+        "id": 62,
+        "date": "2024-03-02",
+        "category": "Development",
+        "value": 3830.27,
+        "count": 141
+    },
+    {
+        "id": 63,
+        "date": "2024-03-03",
+        "category": "Finance",
+        "value": 8893.38,
+        "count": 78
+    },
+    {
+        "id": 64,
+        "date": "2024-03-04",
+        "category": "Development",
+        "value": 6492.14,
+        "count": 63
+    },
+    {
+        "id": 65,
+        "date": "2024-03-05",
+        "category": "Development",
+        "value": 3842.41,
+        "count": 111
+    },
+    {
+        "id": 66,
+        "date": "2024-03-06",
+        "category": "Finance",
+        "value": 1680.43,
+        "count": 58
+    },
+    {
+        "id": 67,
+        "date": "2024-03-07",
+        "category": "Marketing",
+        "value": 4026.23,
+        "count": 144
+    },
+    {
+        "id": 68,
+        "date": "2024-03-08",
+        "category": "Finance",
+        "value": 5110.77,
+        "count": 117
+    },
+    {
+        "id": 69,
+        "date": "2024-03-09",
+        "category": "Sales",
+        "value": 5203.3,
+        "count": 131
+    },
+    {
+        "id": 70,
+        "date": "2024-03-10",
+        "category": "Finance",
+        "value": 6266.71,
+        "count": 149
+    },
+    {
+        "id": 71,
+        "date": "2024-03-11",
+        "category": "Finance",
+        "value": 6564.2,
+        "count": 191
+    },
+    {
+        "id": 72,
+        "date": "2024-03-12",
+        "category": "Finance",
+        "value": 2127.17,
+        "count": 135
+    },
+    {
+        "id": 73,
+        "date": "2024-03-13",
+        "category": "Finance",
+        "value": 9917.41,
+        "count": 31
+    },
+    {
+        "id": 74,
+        "date": "2024-03-14",
+        "category": "Sales",
+        "value": 1611.81,
+        "count": 49
+    },
+    {
+        "id": 75,
+        "date": "2024-03-15",
+        "category": "Development",
+        "value": 2749.62,
+        "count": 83
+    },
+    {
+        "id": 76,
+        "date": "2024-03-16",
+        "category": "Finance",
+        "value": 9380.67,
+        "count": 51
+    },
+    {
+        "id": 77,
+        "date": "2024-03-17",
+        "category": "Finance",
+        "value": 6242.6,
+        "count": 174
+    },
+    {
+        "id": 78,
+        "date": "2024-03-18",
+        "category": "Finance",
+        "value": 4608.34,
+        "count": 61
+    },
+    {
+        "id": 79,
+        "date": "2024-03-19",
+        "category": "Marketing",
+        "value": 2553.52,
+        "count": 38
+    },
+    {
+        "id": 80,
+        "date": "2024-03-20",
+        "category": "Sales",
+        "value": 3284.63,
+        "count": 141
+    },
+    {
+        "id": 81,
+        "date": "2024-03-21",
+        "category": "Sales",
+        "value": 2838.55,
+        "count": 173
+    },
+    {
+        "id": 82,
+        "date": "2024-03-22",
+        "category": "Finance",
+        "value": 3382.97,
+        "count": 59
+    },
+    {
+        "id": 83,
+        "date": "2024-03-23",
+        "category": "Marketing",
+        "value": 6574.0,
+        "count": 130
+    },
+    {
+        "id": 84,
+        "date": "2024-03-24",
+        "category": "Development",
+        "value": 5121.32,
+        "count": 140
+    },
+    {
+        "id": 85,
+        "date": "2024-03-25",
+        "category": "Sales",
+        "value": 6747.03,
+        "count": 188
+    },
+    {
+        "id": 86,
+        "date": "2024-03-26",
+        "category": "Development",
+        "value": 7735.58,
+        "count": 110
+    },
+    {
+        "id": 87,
+        "date": "2024-03-27",
+        "category": "HR",
+        "value": 9362.08,
+        "count": 133
+    },
+    {
+        "id": 88,
+        "date": "2024-03-28",
+        "category": "Development",
+        "value": 2310.47,
+        "count": 142
+    },
+    {
+        "id": 89,
+        "date": "2024-03-29",
+        "category": "Sales",
+        "value": 1400.06,
+        "count": 43
+    },
+    {
+        "id": 90,
+        "date": "2024-03-30",
+        "category": "Sales",
+        "value": 6655.93,
+        "count": 194
+    },
+    {
+        "id": 91,
+        "date": "2024-03-31",
+        "category": "Development",
+        "value": 9691.85,
+        "count": 196
+    },
+    {
+        "id": 92,
+        "date": "2024-04-01",
+        "category": "Development",
+        "value": 8356.84,
+        "count": 177
+    },
+    {
+        "id": 93,
+        "date": "2024-04-02",
+        "category": "HR",
+        "value": 3173.92,
+        "count": 164
+    },
+    {
+        "id": 94,
+        "date": "2024-04-03",
+        "category": "Marketing",
+        "value": 6111.5,
+        "count": 121
+    },
+    {
+        "id": 95,
+        "date": "2024-04-04",
+        "category": "Development",
+        "value": 7975.75,
+        "count": 70
+    },
+    {
+        "id": 96,
+        "date": "2024-04-05",
+        "category": "Development",
+        "value": 3454.61,
+        "count": 88
+    },
+    {
+        "id": 97,
+        "date": "2024-04-06",
+        "category": "Finance",
+        "value": 4695.41,
+        "count": 114
+    },
+    {
+        "id": 98,
+        "date": "2024-04-07",
+        "category": "Development",
+        "value": 8025.48,
+        "count": 41
+    },
+    {
+        "id": 99,
+        "date": "2024-04-08",
+        "category": "Finance",
+        "value": 4055.23,
+        "count": 55
+    },
+    {
+        "id": 100,
+        "date": "2024-04-09",
+        "category": "HR",
+        "value": 8806.04,
+        "count": 160
+    }
+]

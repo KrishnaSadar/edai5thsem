@@ -62,11 +62,11 @@ class SQLQueryTool:
         except Exception as e:
             return f"Error executing SQL: {e}"
 
-def get_solver_agent(rag_pipeline, df=None):
+def get_solver_agent(rag_pipeline, df=None, filter_metadata=None):
     tools = []
     
     # RAG Tool
-    retriever = rag_pipeline.get_retriever()
+    retriever = rag_pipeline.get_retriever(filter=filter_metadata)
     def retrieve_func(query):
         docs = retriever.get_relevant_documents(query)
         return "\n\n".join([d.page_content for d in docs])
@@ -91,6 +91,9 @@ def get_solver_agent(rag_pipeline, df=None):
 
 {tools}
 
+IMPORTANT: You must answer in the SAME LANGUAGE as the user's question.
+If the user asks in Hindi, answer in Hindi. If in Spanish, answer in Spanish.
+
 Use the following format:
 
 Question: the input question you must answer
@@ -100,7 +103,7 @@ Action Input: the input to the action
 Observation: the result of the action
 ... (this Thought/Action/Action Input/Observation can repeat N times)
 Thought: I now know the final answer
-Final Answer: the final answer to the original input question
+Final Answer: the final answer to the original input question (IN THE SAME LANGUAGE AS THE QUESTION)
 
 Begin!
 
@@ -127,7 +130,7 @@ def format_response(raw_output: str, query: str):
     {{
         "Generate_SQL": "The SQL query used (if any), otherwise empty string",
         "Result_in_csv": "The data result in CSV format (if any), otherwise empty string",
-        "Key_insight": "A detailed paragraph explaining the answer and insights."
+        "Key_insight": "A detailed paragraph explaining the answer and insights. MUST BE IN THE SAME LANGUAGE AS THE USER QUERY."
     }}
     
     If the Raw Answer contains data, try to format it as CSV in 'Result_in_csv'.

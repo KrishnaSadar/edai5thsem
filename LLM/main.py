@@ -574,13 +574,26 @@ async def analyze_file_with_prompt(request: FilePromptRequest):
         file_hash = hashlib.md5(server_path.encode()).hexdigest()
         
         # Check if this file is already ingested by checking vector store
-        existing_ids = rag.vector_store.get()["ids"]
-        file_metadata_exists = any(file_hash in str(id) for id in existing_ids[:min(10, len(existing_ids))])
+        # Optimization: We check if any document exists with this source
+        try:
+            # Try to query with filter
+            existing_docs = rag.vector_store.get(where={"source": server_path})
+            file_exists = existing_docs and len(existing_docs.get("ids", [])) > 0
+        except Exception as e:
+            logger.warning(f"Filter query failed: {e}. Checking all docs...")
+            # Fallback: check if any docs exist at all
+            all_docs = rag.vector_store.get()
+            # Check metadata manually
+            file_exists = False
+            if all_docs and "metadatas" in all_docs:
+                for metadata in all_docs["metadatas"]:
+                    if metadata and metadata.get("source") == server_path:
+                        file_exists = True
+                        break
         
-        if not file_metadata_exists or len(existing_ids) == 0:
+        if not file_exists:
             logger.info(f"📥 Ingesting new file: {server_path}")
-            # Only clear and ingest if this file isn't already in the DB
-            rag.clear_db()
+            # Do NOT clear DB. Just ingest.
             rag.ingest_file(server_path)
         else:
             logger.info(f"✅ File already in vector DB, skipping ingestion: {server_path}")
@@ -588,8 +601,13 @@ async def analyze_file_with_prompt(request: FilePromptRequest):
         # 2. Load DataFrame for SQL Tool
         df = get_dataframe_from_path(server_path)
 
-        # 3. Initialize Solver Agent
-        solver = get_solver_agent(rag, df)
+        # 3. Initialize Solver Agent with filter
+        # Note: Pass None for filter if Chroma version doesn't support it well
+        try:
+            solver = get_solver_agent(rag, df, filter_metadata={"source": server_path})
+        except Exception:
+            logger.warning("Filter not supported, using unfiltered retriever")
+            solver = get_solver_agent(rag, df, filter_metadata=None)
 
         # 4. Run Solver
         logger.info(f"Running Agent on {server_path} with prompt: {request.prompt}")
